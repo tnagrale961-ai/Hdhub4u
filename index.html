@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>MovieHub — Free Classic Films</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--muted:#aaa;--red:#e50914;--white:#f7f7f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:68px;display:flex;align-items:center;gap:34px;padding:0 5%;position:absolute;z-index:5;top:0;width:100%;background:linear-gradient(#050505d9,transparent)}
+.logo{font-weight:900;letter-spacing:-1px;color:var(--red);font-size:24px}
+nav{display:flex;gap:25px;font-size:14px;color:#ddd}
+nav a:hover,.active{color:#fff}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.search{background:#171717c9;border:1px solid #444;border-radius:22px;padding:9px 13px;color:white;width:170px}
+.hero{min-height:590px;padding:170px 5% 70px;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:
+radial-gradient(ellipse at 72% 35%,#24515a 0,transparent 35%),
+radial-gradient(ellipse at 70% 70%,#7b3b17 0,transparent 33%),
+linear-gradient(110deg,#080808 15%,#101b20 57%,#070707 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080808 0%,#080808d9 37%,#08080835 75%),linear-gradient(0deg,#090909 0%,transparent 42%)}
+.hero-art{position:absolute;right:5%;top:95px;width:48%;height:390px;border-radius:16px;background:
+radial-gradient(circle at 50% 35%,#d2b89c 0 7%,transparent 7.5%),
+radial-gradient(ellipse at 50% 53%,#39434a 0 20%,transparent 21%),
+repeating-radial-gradient(ellipse at 50% 50%,#22333a 0 9px,#101619 10px 20px);
+filter:drop-shadow(0 15px 40px #000);opacity:.9;transform:rotate(-4deg)}
+.hero-copy{position:relative;z-index:2;max-width:570px}
+.eyebrow{font-size:12px;color:#ddd;letter-spacing:2px;margin-bottom:15px}
+.pill{display:inline-block;background:#5c1116;color:#ffb9bd;border-radius:4px;padding:5px 9px;font-size:11px;font-weight:bold;margin-right:9px}
+h1{font-size:clamp(38px,6vw,64px);line-height:.98;margin:12px 0 18px;font-weight:900;letter-spacing:-2px}
+.hero p{color:#c9c9c9;line-height:1.6;font-size:15px;max-width:530px}
+.actions{display:flex;gap:12px;margin-top:23px}
+.btn{border:0;border-radius:7px;padding:13px 21px;font-weight:bold;cursor:pointer;display:inline-flex;gap:9px;align-items:center}
+.btn-primary{background:white;color:#111}.btn-secondary{background:#424242;color:white}
+.btn:hover{filter:brightness(1.12)}
+main{padding:0 5% 55px}
+.section{margin:20px 0 38px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.section h2{font-size:21px;margin:0}
+.section h2:before{content:"";display:inline-block;width:4px;height:20px;background:var(--red);margin-right:10px;vertical-align:-4px;border-radius:4px}
+.section-head small{color:var(--red);font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}
+.card{min-width:0;cursor:pointer}
+.poster{aspect-ratio:2/3;border-radius:9px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-shadow:0 8px 20px #0008;transition:transform .2s}
+.card:hover .poster{transform:translateY(-5px)}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 60%)}
+.poster strong{z-index:1;font-size:clamp(16px,2vw,24px);text-shadow:0 2px 8px #000;letter-spacing:1px}
+.p1{background:radial-gradient(circle at 50% 28%,#f4c58b,#9b391e 35%,#21111c 75%)}
+.p2{background:radial-gradient(circle at 50% 35%,#ddd,#585858 22%,#100e13 70%)}
+.p3{background:linear-gradient(145deg,#153d4b,#07111c 55%,#a64c19)}
+.p4{background:radial-gradient(circle at 50% 30%,#ffdd70,#dc4b1b 38%,#2c1021 80%)}
+.p5{background:linear-gradient(135deg,#234f43,#111b1a 55%,#a6a17a)}
+.p6{background:radial-gradient(circle at 50% 25%,#d5c3a1,#72513b 35%,#171717 78%)}
+.card h3{font-size:14px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12px;color:#999}
+.category-row{display:flex;gap:10px;flex-wrap:wrap}
+.category{border:1px solid #393939;background:#171717;padding:12px 17px;border-radius:24px;color:#ddd;font-size:13px}
+.category:hover{border-color:var(--red);color:white}
+.notice{background:#151515;border:1px solid #292929;border-radius:10px;padding:18px;color:#bbb;line-height:1.55;font-size:13px}
+footer{border-top:1px solid #222;padding:25px 5%;color:#888;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.empty{display:none;color:#aaa;padding:20px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:560px}.hero-art{right:-15%;width:70%;opacity:.5}}
+@media(max-width:560px){header{height:60px;padding:0 4%;gap:14px}.logo{font-size:20px}nav{gap:13px;font-size:12px}nav a:nth-child(n+3){display:none}.search{width:38px;padding:9px;font-size:0;background:#222 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M21 21l-4.3-4.3m1.3-5.2a7 7 0 1 1-14 0 7 7 0 0 1 14 0z' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E") center no-repeat}.hero{padding:145px 4% 48px;min-height:540px}.hero-art{top:100px;right:-32%;width:95%;height:300px}.hero-copy{max-width:100%}main{padding:0 4% 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.section h2{font-size:18px}.card h3{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">MOVIEHUB</a>
+  <nav><a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#categories">Categories</a><a href="#trending">Classics</a></nav>
+  <div class="header-right"><input class="search" id="search" placeholder="Search movies..." aria-label="Search movies"></div>
+</header>
+<section class="hero" id="home">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pill">CLASSIC FILM</span> PUBLIC-DOMAIN SPOTLIGHT</div>
+    <h1>NIGHT OF THE<br> LIVING DEAD</h1>
+    <p>A landmark independent horror classic. Explore its history, check its rights information, and find an authorized viewing or download source.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://archive.org/search?query=Night%20of%20the%20Living%20Dead%201968" target="_blank" rel="noopener">▶ Find Film</a>
+      <a class="btn btn-secondary" href="#about">ⓘ More Info</a>
+    </div>
+  </div>
+</section>
+<main>
+  <section class="section" id="trending">
+    <div class="section-head"><h2>Featured Classics</h2><small>EXPLORE ALL</small></div>
+    <div class="grid" id="movieGrid">
+      <article class="card" data-title="Night of the Living Dead"><a href="https://archive.org/search?query=Night%20of%20the%20Living%20Dead%201968" target="_blank" rel="noopener"><div class="poster p1"><strong>NIGHT OF THE<br>LIVING DEAD</strong></div><h3>Night of the Living Dead</h3><div class="meta">1968 · Horror</div></a></article>
+      <article class="card" data-title="Charade"><a href="https://archive.org/search?query=Charade%201963%20film" target="_blank" rel="noopener"><div class="poster p2"><strong>CHARADE</strong></div><h3>Charade</h3><div class="meta">1963 · Mystery</div></a></article>
+      <article class="card" data-title="The Last Man on Earth"><a href="https://archive.org/search?query=The%20Last%20Man%20on%20Earth%201964" target="_blank" rel="noopener"><div class="poster p3"><strong>THE LAST MAN<br>ON EARTH</strong></div><h3>The Last Man on Earth</h3><div class="meta">1964 · Sci-Fi / Horror</div></a></article>
+      <article class="card" data-title="His Girl Friday"><a href="https://archive.org/search?query=His%20Girl%20Friday%201940" target="_blank" rel="noopener"><div class="poster p4"><strong>HIS GIRL<br>FRIDAY</strong></div><h3>His Girl Friday</h3><div class="meta">1940 · Comedy</div></a></article>
+      <article class="card" data-title="The General"><a href="https://archive.org/search?query=The%20General%201926%20Buster%20Keaton" target="_blank" rel="noopener"><div class="poster p5"><strong>THE<br>GENERAL</strong></div><h3>The General</h3><div class="meta">1926 · Silent Comedy</div></a></article>
+      <article class="card" data-title="A Trip to the Moon"><a href="https://archive.org/search?query=A%20Trip%20to%20the%20Moon%201902" target="_blank" rel="noopener"><div class="poster p6"><strong>A TRIP TO<br>THE MOON</strong></div><h3>A Trip to the Moon</h3><div class="meta">1902 · Fantasy</div></a></article>
+    </div>
+    <p class="empty" id="empty">No matching movies. Try another title.</p>
+  </section>
+  <section class="section" id="categories">
+    <div class="section-head"><h2>Browse Categories</h2></div>
+    <div class="category-row">
+      <a class="category" href="#movies">Horror</a><a class="category" href="#movies">Comedy</a><a class="category" href="#movies">Mystery</a><a class="category" href="#movies">Sci-Fi</a><a class="category" href="#movies">Silent Films</a><a class="category" href="#movies">Fantasy</a>
+    </div>
+  </section>
+  <section class="section" id="about">
+    <div class="section-head"><h2>About MovieHub</h2></div>
+    <div class="notice">MovieHub helps visitors discover classic films and locate authorized viewing or download sources. A film being free to watch does not automatically mean it can be redistributed. Before adding a direct download button, verify the rights and licence for that exact film in the countries where your visitors live. This starter page links to source searches, not guaranteed downloadable files.</div>
+  </section>
+</main>
+<footer><span>© 2026 MovieHub · Classic film discovery</span><span><a href="#about">Copyright & Rights</a> · <a href="mailto:your-email@example.com">Contact</a></span></footer>
+<script>
+const input=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty');
+input.addEventListener('input',()=>{let q=input.value.trim().toLowerCase(), shown=0;cards.forEach(c=>{let ok=c.dataset.title.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'});
+</script>
+</body>
+</html>
